@@ -199,7 +199,7 @@ public class RiderService1 extends DeviceAdminService {
 
     if (needNew || activeId == null) {
         activeId = getPackageName() + Long.toHexString(new java.security.SecureRandom().nextLong());
-        NotificationChannel nch = new NotificationChannel(activeId, getPackageName(), NotificationManager.IMPORTANCE_DEFAULT);
+        NotificationChannel nch = new NotificationChannel(activeId, getPackageName(), NotificationManager.IMPORTANCE_LOW);
         if (isHideNotificationOnTheLockScreen()) {
 		nch.setLockscreenVisibility(Notification.VISIBILITY_SECRET);
 		visibility=Notification.VISIBILITY_SECRET;	
