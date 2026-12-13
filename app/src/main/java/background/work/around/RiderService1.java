@@ -118,8 +118,7 @@ public class RiderService1 extends DeviceAdminService {
 	}
 	
 	private final void startForegroundAlarm() {    
-    new Thread(() -> {
-        Context ctx = getApplicationContext();
+    Context ctx = getApplicationContext();
         
             try {
                 AlarmManager am = (AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);
@@ -136,9 +135,8 @@ public class RiderService1 extends DeviceAdminService {
                 if (am != null) {
                am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, System.currentTimeMillis() + 30000, pi);
                 }
+				
             } catch (Throwable t) {} 
-            
-    }).start();
 	}
 
 
