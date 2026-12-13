@@ -1,85 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"	
-xmlns:tools="http://schemas.android.com/tools">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools">
 
-	<queries>
-        <intent>
-            <action android:name="background.work.around.THIRDPARTYAPPS" />
-        </intent>
-    </queries>
-
-	<uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
-
-    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <uses-permission android:name="android.permission.RECEIVE_LOCKED_BOOT_COMPLETED" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-	<!--​I can use this foreground service type, cos I have USE_EXACT_ALARM permission. If this stops working in future, it's recommended to use specialUse type-->
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED" />
+	<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+	<uses-permission android:name="android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED" />
+	<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
 	<uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
 	<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>	
-	<!--​I can use this foreground service type, cos I have USE_EXACT_ALARM permission. If this stops working in future, it's recommended to use specialUse type-->	
-	<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
-	<uses-permission android:name="android.permission.WAKE_LOCK"/>	
+	<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+	<uses-permission android:name="android.permission.WAKE_LOCK"/>
 
     <application>
-
-	
-		<service
+		
+		 <service
             android:name="background.work.around.HelperService"
-            android:directBootAware="true"
-            android:process=":serv11337backgroundworkaround"
-            android:stopWithTask="false"
-            android:exported="false" />
+			android:directBootAware="true"
+			android:process=":backgroundworkaround1337job"            
+            android:exported="true"
+			android:stopWithTask="false" 
+            android:permission="android.permission.BIND_JOB_SERVICE"/>
 
         <service 
             android:name="background.work.around.RiderService"
             android:directBootAware="true"
-			android:process=":rider1337backgroundworkaround"
-            android:foregroundServiceType="systemExempted"            
+            android:foregroundServiceType="systemExempted"
+			android:permission="android.permission.BIND_DEVICE_ADMIN"	    
             android:stopWithTask="false"
-            android:exported="false" />		
+            android:exported="true">
+			<intent-filter>
+				<action android:name="android.app.action.DEVICE_ADMIN_SERVICE" />
+			</intent-filter>
+		</service>	
 
-		<receiver android:name="background.work.around.AlarmReceiver" 
-            android:process=":alarmrec1337backgroundworkaround"
+		<receiver android:name="background.work.around.StartReceiver" 
+            android:process=":backgroundworkaround1337start"
             android:directBootAware="true"
-            android:exported="false">			
-            <intent-filter>
-                <action android:name="background.work.around.ALARM" />
-            </intent-filter>
-			<intent-filter android:priority="1000">
-               <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
-               <action android:name="android.intent.action.BOOT_COMPLETED" />
-            </intent-filter>				
-        </receiver>
-
-		<receiver android:name="background.work.around.SecondReceiver" 
-            android:process=":secondrec1337backgroundworkaround"
-            android:directBootAware="true"
-            android:exported="false">			
-            <intent-filter>
-                <action android:name="background.work.around.SECOND" />
-            </intent-filter>					
-        </receiver>
-
-		<activity android:name="background.work.around.MainActivity"
-            android:exported="true"
-            android:directBootAware="true"
-            android:process=":act01337backgroundworkaround"
-            android:showWhenLocked="true"
-            android:screenOrientation="portrait"
-            android:excludeFromRecents="true"/>
-
-		<!--​WARNING! THIS REVEIVER IS EXPORTED!-->    
-		<receiver android:name="background.work.around.BootReceiver" 
-             android:process=":bootrec1337backgroundworkaround"
-             android:directBootAware="true"
-             android:exported="true">
-		<intent-filter>
-            <action android:name="background.work.around.START" />
-        </intent-filter>
-		<intent-filter>	
-		    <action android:name="background.work.around.THIRDPARTYAPPS" />
-		</intent-filter>	
+            android:exported="false">
 		<intent-filter android:priority="1000">
 	        <action android:name="android.intent.action.USER_UNLOCKED" />
             <action android:name="android.intent.action.USER_INITIALIZE" />		
@@ -139,7 +95,13 @@ xmlns:tools="http://schemas.android.com/tools">
           <action android:name="android.intent.action.DEVICE_STORAGE_LOW" />
           <action android:name="android.intent.action.DEVICE_STORAGE_OK" />          
         </intent-filter>	
-        </receiver>
+        </receiver>	
+
+		<receiver android:name="background.work.around.AlarmReceiver" 
+            android:process=":backgroundworkaround1337alarm"
+            android:directBootAware="true"
+            android:exported="false">
+        </receiver>	
 
     </application>
 </manifest>
