@@ -11,9 +11,6 @@ import android.provider.*;
 import android.os.storage.*;
 import java.util.*;
 
-//THIS APP USES BACKGROUND.WORK.AROUND LIBRARY OR ITS FORK
-//about: https://github.com/confidenseuide/BackgroundWorkAroundLib/
-
 public class RiderService1 extends DeviceAdminService {    
 	private android.media.MediaPlayer player;
 
