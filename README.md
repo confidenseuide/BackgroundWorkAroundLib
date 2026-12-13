@@ -8,7 +8,7 @@ To use this library, you must import it by any means and create a RiderService f
 TO IMPORT USE: 
 ```groovy
 dependencies {  
-implementation ("io.github.confidenseuide:BackgroundWorkAroundLib:13.0")  
+implementation ("io.github.confidenseuide:BackgroundWorkAroundLib:14.0")  
 }
 ```
 in app/build.dradle
@@ -20,7 +20,7 @@ Ru: Это библиотека для устойчивой постоянной
 ЧТОБЫ ИМПОРТИРОВАТЬ ИСПОЛЬЗУЙТЕ: 
 ```groovy
 dependencies {  
-implementation ("io.github.confidenseuide:BackgroundWorkAroundLib:13.0")  
+implementation ("io.github.confidenseuide:BackgroundWorkAroundLib:14.0")  
 }
 ```
 внутри app/build.dradle
