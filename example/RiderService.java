@@ -1,8 +1,5 @@
 //THIS FILE NEED BE HERE: app/src/main/java/background/work/around/RiderService.java
 
-//This service live in android:process=":rider1337backgroundworkaround"
-//use same process if you wanna contact it, for example change shared prefs.
-
 /*
 To start use:
 background.work.around.Start.RunService(this);
@@ -15,19 +12,19 @@ package background.work.around;
 public class RiderService extends RiderService1 {														
 
 	@Override
-	protected Class<?> NotificationPendingIntentClass() {
-    //return null; //if wanna no activity
-	return background.work.around.MainActivity.class; //or your
+	protected Class<?> NotificationPendingIntentClass() {    
+		//return YourActivity.class;
+		return null;
 	}
 	
 	@Override
 	protected boolean use_adaptive_WakeLock_on_agressive_OEMs() {
-	return true;	
+		return true;	
 	}
 
 	@Override
 	protected boolean use_aressive_WakeLock_on_all_OEMs() {
-	return false;
+		return false;
 	}
 
 	@Override
