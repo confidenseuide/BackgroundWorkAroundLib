@@ -1,6 +1,6 @@
 # BackgroundWorkAroundLib
 
-En: This is a library for the stable, continuous operation of background services. A service using this library will run continuously in the background, autostart on reboot and other system events, and restart on crashes. If your service is critical important, you can use this library to ensure its operation.
+En: This is a library for the stable, continuous operation of background services. A service using this library will run continuously in the background, autostart on reboot and other system events, and restart on crashes. If your service is critically important, you can use this library to ensure its operation.
 
 To use this library, you must import it by any means and create a RiderService file in your application project strictly at the path `app/src/main/java/background/work/around/RiderService.java`. For more information, see [example/RiderService.java](example/RiderService.java)
 
